@@ -212,7 +212,6 @@ A `.env` with the essentials:
 DATA_DIR=C:/Users/me/point_clouds   # Linux, macOS: /home/me/point_clouds. Then just .\start.ps1 starts it
 SAVE_DIR=${DATA_DIR}/labels         # where labeled tiles go
 PORT=9090                           # the address becomes http://localhost:9090
-IMAGE=ghcr.io/municipality-of-rotterdam/pc_labeling:1.0.0   # download the ready-made app instead of building it
 ```
 
 All settings:
@@ -226,7 +225,7 @@ All settings:
 | `TILE_LIST` | — | folder, `.txt` list or file to show in the Open box at start |
 | `BASE_DIR` | the list's folder | folder that relative lines in a `.txt` list are read against |
 | `PORT` | `9090` | `http://localhost:PORT` |
-| `IMAGE` | — (built here) | a published app image to use, e.g. `ghcr.io/municipality-of-rotterdam/pc_labeling:1.0.0` |
+| `IMAGE` | — (built here) | a published app image to use instead of building it, e.g. `ghcr.io/municipality-of-rotterdam/pc_labeling:1.0.0`. For now this image can only be downloaded by members of the Municipality of Rotterdam GitHub organization; everyone else leaves `IMAGE` out and the app is built on their computer |
 | `PC_MAX_3D_PTS` | `5000000` | points drawn in 3D; lower it on a slow computer (labels still cover every point) |
 | `PC_SESSION_POINT_BUDGET` | 60 % of memory | points kept in memory across open tiles |
 | `PC_EDIT_REGION_MARGIN` | `0.2` | margin (m) of the editing box |
