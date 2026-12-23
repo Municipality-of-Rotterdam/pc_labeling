@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local settings (copy .env.example to .env)
+.env
+*.env
+
+# Point clouds and labeling output
+*.las
+*.laz
+*.ply
+*.pcd
+*.e57
+data/
+.pc_labeling_timings.json
+*.log

@@ -1,0 +1,8 @@
+# The image only needs pyproject.toml, uv.lock, LICENSE, README.md and src/.
+*
+!pyproject.toml
+!uv.lock
+!LICENSE
+!README.md
+!src/
+src/**/__pycache__/

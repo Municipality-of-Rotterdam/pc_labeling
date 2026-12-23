@@ -1,0 +1,35 @@
+# Started by ./start.sh (Linux, macOS, WSL) or .\start.ps1 (Windows).
+# By hand:  DATA_DIR=/path/to/point_clouds docker compose up --build
+#
+# Your data folder is mounted at the same path inside the container (DATA_MOUNT,
+# set by the start scripts; /data on Windows), so the paths you see in the app,
+# in tile lists and in env files are your own.
+name: pc-labeling
+
+services:
+  labeler:
+    # IMAGE: a published image (e.g. ghcr.io/municipality-of-rotterdam/pc_labeling:1.0.0)
+    # instead of building one here.
+    image: "${IMAGE:-pc_labeling:latest}"
+    build: .
+    ports:
+      - "127.0.0.1:${PORT:-9090}:${PORT:-9090}"
+    user: "${LABELER_UID:-1000}:${LABELER_GID:-1000}"
+    environment:
+      PORT: "${PORT:-9090}"   # the same port inside, so the app's messages match
+      DATA_DIR: "${DATA_MOUNT:-/data}"
+      SAVE_DIR: "${SAVE_DIR:-}"
+      SAVE_SUFFIX: "${SAVE_SUFFIX:-}"
+      CLASSES_FILE: "${CLASSES_FILE:-}"
+      TILE_LIST: "${TILE_LIST:-}"
+      BASE_DIR: "${BASE_DIR:-}"
+      PC_MAX_3D_PTS: "${PC_MAX_3D_PTS:-5000000}"
+      PC_SESSION_POINT_BUDGET: "${PC_SESSION_POINT_BUDGET:-}"
+      PC_EDIT_REGION_MARGIN: "${PC_EDIT_REGION_MARGIN:-0.2}"
+      PC_REFERENCE_POINTS: "${PC_REFERENCE_POINTS:-}"
+      PC_REFERENCE_NAME: "${PC_REFERENCE_NAME:-}"
+    volumes:
+      - type: bind
+        source: "${DATA_DIR:?Set DATA_DIR to your point cloud folder (the start scripts do this)}"
+        target: "${DATA_MOUNT:-/data}"
+    restart: unless-stopped

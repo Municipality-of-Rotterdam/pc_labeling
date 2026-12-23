@@ -1,0 +1,11 @@
+# decrease risk of merge conflicts (https://stackoverflow.com/questions/34636177/strategies-for-avoiding-merge-conflicts-e-g-in-git)
+changelog.md merge=union
+
+# Shell launchers must retain an interpreter-compatible line ending on Windows.
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+# These files are consumed by Linux tools inside Docker build stages.
+Dockerfile* text eol=lf
+pyproject.toml text eol=lf
+*.yml text eol=lf
